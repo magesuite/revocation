@@ -1,0 +1,14 @@
+{
+    "name": "creativestyle/magesuite-revocation",
+    "type": "magento2-module",
+    "license": "GPL-3.0",
+    "minimum-stability": "dev",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageSuite\\Revocation\\": ""
+        }
+    }
+}
