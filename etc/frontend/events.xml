@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_revocation_guest_lookup">
+        <observer name="validate_recaptcha" instance="MageSuite\Revocation\Observer\ValidateRecaptcha"/>
+    </event>
+</config>

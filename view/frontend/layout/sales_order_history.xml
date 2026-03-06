@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="sales.order.history.extra.column.header">
+            <block class="Magento\Framework\View\Element\Template" name="revocation.column.header" template="MageSuite_Revocation::order/history/column_header.phtml" ifconfig="revocation/general/is_enabled"/>
+        </referenceBlock>
+
+        <referenceBlock name="sales.order.history.extra.container">
+            <block class="Magento\Framework\View\Element\Template" name="revocation.column.data" template="MageSuite_Revocation::order/history/revoke_button.phtml" ifconfig="revocation/general/is_enabled">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Revocation\ViewModel\Order</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>
+

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="MageSuite\Revocation\Model\RevokeProcessor">
+        <arguments>
+            <argument name="processorList" xsi:type="array">
+                <item name="send_admin_email_notification" xsi:type="array">
+                    <item name="class" xsi:type="string">MageSuite\Revocation\Model\Processor\SendAdminEmailNotification</item>
+                    <item name="sortOrder" xsi:type="number">100</item>
+                    <item name="disabled" xsi:type="boolean">false</item>
+                </item>
+                <item name="send_email_notification" xsi:type="array">
+                    <item name="class" xsi:type="string">MageSuite\Revocation\Model\Processor\SendEmailNotification</item>
+                    <item name="sortOrder" xsi:type="number">200</item>
+                    <item name="disabled" xsi:type="boolean">false</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="MageSuite\Revocation\Model\ValidatorChain">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="is_revoke_enabled" xsi:type="object">MageSuite\Revocation\Model\Validator\IsRevokeEnabled</item>
+                <item name="in_store_pickup" xsi:type="object">MageSuite\Revocation\Model\Validator\InStorePickup</item>
+                <item name="revocation_period_days" xsi:type="object">MageSuite\Revocation\Model\Validator\RevocationPeriodDays</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <preference for="MageSuite\Revocation\Model\Processor\ProcessorInterface" type="MageSuite\Revocation\Model\RevokeProcessor"/>
+    <preference for="MageSuite\Revocation\Model\Validator\ValidatorInterface" type="MageSuite\Revocation\Model\ValidatorChain"/>
+
+    <type name="MageSuite\Revocation\Controller\Order\Confirm">
+        <plugin name="authentication" type="Magento\Sales\Controller\Order\Plugin\Authentication"/>
+    </type>
+    <type name="MageSuite\Revocation\Controller\Order\Revoke">
+        <plugin name="authentication" type="Magento\Sales\Controller\Order\Plugin\Authentication"/>
+    </type>
+</config>
