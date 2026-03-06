@@ -1,0 +1,26 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \MageSuite\Revocation\ViewModel\Order $viewModel
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getViewModel();
+?>
+<?php $order = $block->getOrder(); ?>
+<td data-th="<?= $block->escapeHtml(__('Created At')) ?>" class="col created-date">
+    <?php if ($order): ?>
+        <?php if ($viewModel->isValid($order)): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getRevocationUrl($order)) ?>"
+               class="action revoke"
+               title="<?= $escaper->escapeHtmlAttr(__('Revoke order')) ?>">
+                <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
+            </a>
+        <?php else: ?>
+            <span class="action revoke disabled"
+                  title="<?= $escaper->escapeHtmlAttr($viewModel->getReason($order)) ?>"
+                  style="cursor: not-allowed; opacity: 0.5;">
+                <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
+            </span>
+        <?php endif; ?>
+    <?php endif; ?>
+</td>

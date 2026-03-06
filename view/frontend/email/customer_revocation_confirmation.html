@@ -1,0 +1,54 @@
+<!--@subject {{trans "Order Revocation Confirmation - Order #%order_id" order_id=$order_id}} @-->
+<!--@vars {
+"var order_id":"Order Entity ID",
+"var order_increment_id":"Order Increment ID",
+"var order_date":"Order Date",
+"var customer_name":"Customer Name",
+"var revocation_date":"Revocation Date",
+"var legal_notice":"Legal Notice",
+"var order":"Order Object",
+"template config_path=\"design/email/footer_template\"":"Email Footer Template",
+"template config_path=\"design/email/header_template\"":"Email Header Template"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-summary">
+        <td>
+            <p class="greeting">{{trans "Hello, %name" name=$customer_name}}</p>
+            <p>{{trans "Your revocation for order #%order_id has been successfully processed." order_id=$order_id}}</p>
+
+            <h3>{{trans "Revocation Details"}}</h3>
+            <table class="order-details">
+                <tr>
+                    <td><strong>{{trans "Order Number:"}}</strong></td>
+                    <td>{{var order_increment_id}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Order Date:"}}</strong></td>
+                    <td>{{var order_date}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Revocation Date:"}}</strong></td>
+                    <td>{{var revocation_date}}</td>
+                </tr>
+            </table>
+
+            <h3>{{trans "Revoked Items"}}</h3>
+            {{layout handle="sales_email_order_items" order_id=$order_id area="frontend"}}
+
+            {{depend legal_notice}}
+            <div class="legal-notice" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #f9f9f9;">
+                <p><strong>{{trans "Legal Notice"}}</strong></p>
+                <p>{{var legal_notice}}</p>
+            </div>
+            {{/depend}}
+
+            <p>{{trans "If you have any questions regarding your revocation, please do not hesitate to contact our customer service."}}</p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}
+

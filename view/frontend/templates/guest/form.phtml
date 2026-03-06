@@ -1,0 +1,64 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \MageSuite\Revocation\ViewModel\GuestRevocationForm $viewModel
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$viewModel = $block->getViewModel();
+?>
+<div class="guest-revocation-form">
+    <h2><?= $escaper->escapeHtml(__('Revoke Your Order')) ?></h2>
+    <p><?= $escaper->escapeHtml(__('Please enter your email address and order confirmation number to proceed with the revocation.')) ?></p>
+
+    <form action="<?= $escaper->escapeUrl($viewModel->getFormActionUrl()) ?>" method="post" id="guest-revocation-form" class="form">
+        <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+
+        <fieldset class="fieldset">
+            <div class="field email required">
+                <label class="label" for="email">
+                    <span><?= $escaper->escapeHtml(__('Email Address')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="email"
+                           name="email"
+                           id="email"
+                           class="input-text"
+                           required
+                           data-validate="{required:true, 'validate-email':true}"
+                           autocomplete="email"/>
+                </div>
+            </div>
+
+            <div class="field order-number required">
+                <label class="label" for="order_number">
+                    <span><?= $escaper->escapeHtml(__('Order Confirmation Number')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="text"
+                           name="order_number"
+                           id="order_number"
+                           class="input-text"
+                           required
+                           data-validate="{required:true}"/>
+                </div>
+            </div>
+            <?= /* @noEscape */ $block->getChildHtml('form.additional.info') ?>
+        </fieldset>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action primary" title="<?= $escaper->escapeHtmlAttr(__('Find Order')) ?>">
+                    <span><?= $escaper->escapeHtml(__('Find Order')) ?></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script type="text/x-magento-init">
+{
+    "#guest-revocation-form": {
+        "validation": {}
+    }
+}
+</script>
+

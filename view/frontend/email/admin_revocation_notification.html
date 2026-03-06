@@ -1,0 +1,53 @@
+<!--@subject {{trans "Order Revocation Notification - Order #%order_id" order_id=$order_id}} @-->
+<!--@vars {
+"var order_id":"Order Entity ID",
+"var order_increment_id":"Order Increment ID",
+"var order_date":"Order Date",
+"var customer_name":"Customer Name",
+"var customer_email":"Customer Email",
+"var revocation_date":"Revocation Date",
+"var order":"Order Object",
+"template config_path=\"design/email/footer_template\"":"Email Footer Template",
+"template config_path=\"design/email/header_template\"":"Email Header Template"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-summary">
+        <td>
+            <h2>{{trans "Order Revocation Notification"}}</h2>
+            <p>{{trans "A customer has revoked their order. Please find the details below."}}</p>
+
+            <h3>{{trans "Revocation Details"}}</h3>
+            <table class="order-details">
+                <tr>
+                    <td><strong>{{trans "Order Number:"}}</strong></td>
+                    <td>{{var order_increment_id}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Order Date:"}}</strong></td>
+                    <td>{{var order_date}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Customer Name:"}}</strong></td>
+                    <td>{{var customer_name}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Customer Email:"}}</strong></td>
+                    <td>{{var customer_email}}</td>
+                </tr>
+                <tr>
+                    <td><strong>{{trans "Revocation Date:"}}</strong></td>
+                    <td>{{var revocation_date}}</td>
+                </tr>
+            </table>
+
+            <h3>{{trans "Revoked Items"}}</h3>
+            {{layout handle="sales_email_order_items" order_id=$order_id area="frontend"}}
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}
+

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <revocation>
+            <general>
+                <is_enabled>0</is_enabled>
+                <revocation_period>14</revocation_period>
+                <ignore_pick_in_store>1</ignore_pick_in_store>
+            </general>
+            <email>
+                <sender_identity>general</sender_identity>
+                <customer_template>revocation_email_customer_confirmation_template</customer_template>
+                <admin_template>revocation_email_admin_notification_template</admin_template>
+            </email>
+            <legal>
+                <legal_notice>Your revocation has been received and processed. According to the applicable consumer protection law, you have the right to revoke your order within 14 days without giving any reason. If you have any questions, please contact our customer service.</legal_notice>
+            </legal>
+        </revocation>
+    </default>
+</config>
+

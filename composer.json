@@ -1,5 +1,6 @@
 {
     "name": "creativestyle/magesuite-revocation",
+    "description": "Order revocation / withdrawal module for MageSuite",
     "type": "magento2-module",
     "license": "GPL-3.0",
     "minimum-stability": "dev",
