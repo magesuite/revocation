@@ -6,7 +6,7 @@
  */
 $viewModel = $block->getViewModel();
 ?>
-<div class="guest-revocation-form">
+<div class="<?= $escaper->escapeHtmlAttr('cs-revocation__form cs-revocation__form--guest guest-revocation-form') ?>">
     <h2><?= $escaper->escapeHtml(__('Revoke Your Order')) ?></h2>
     <p><?= $escaper->escapeHtml(__('Please enter your email address and order confirmation number to proceed with the revocation.')) ?></p>
 

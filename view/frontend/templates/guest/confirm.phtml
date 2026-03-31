@@ -13,7 +13,7 @@ if (!$order) {
 
 $items = $viewModel->getOrderItems();
 ?>
-<div class="revocation-confirmation">
+<div class="<?= $escaper->escapeHtmlAttr('cs-revocation__confirmation') ?>">
     <h2><?= $escaper->escapeHtml(__('Order Summary')) ?></h2>
 
     <table class="data table order-summary">
