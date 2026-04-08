@@ -6,7 +6,7 @@
  */
 $viewModel = $block->getViewModel();
 ?>
-<div class="<?= $escaper->escapeHtmlAttr('cs-revocation__form cs-revocation__form--guest guest-revocation-form') ?>">
+<div class="<?= $escaper->escapeHtmlAttr('cs-revocation cs-revocation--guest guest-revocation-form') ?>">
     <h2><?= $escaper->escapeHtml(__('Revoke Your Order')) ?></h2>
     <p><?= $escaper->escapeHtml(__('Please enter your email address and order confirmation number to proceed with the revocation.')) ?></p>
 
@@ -44,9 +44,11 @@ $viewModel = $block->getViewModel();
             </div>
             <?= /* @noEscape */ $block->getChildHtml('form.additional.info') ?>
         </fieldset>
-        <div class="actions-toolbar">
+        <div class="actions-toolbar cs-revocation__actions">
             <div class="primary">
-                <button type="submit" class="action primary" title="<?= $escaper->escapeHtmlAttr(__('Find Order')) ?>">
+                <button type="submit"
+                        class="action primary cs-revocation__submit"
+                        title="<?= $escaper->escapeHtmlAttr(__('Find Order')) ?>">
                     <span><?= $escaper->escapeHtml(__('Find Order')) ?></span>
                 </button>
             </div>
