@@ -3,9 +3,28 @@
     <head>
         <title>Revoke Order</title>
         <css src="css/cms.css" />
+        <css src="css/customer.css" />
     </head>
     <body>
-        <referenceContainer name="content">
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string" translate="true">Home</item>
+                    <item name="label" xsi:type="string" translate="true">Home</item>
+                    <item name="link" xsi:type="url" path="/"/>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">revocation</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string" translate="true">Revoke Order</item>
+                    <item name="label" xsi:type="string" translate="true">Revoke Order</item>
+                </argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="main.content" htmlClass="cs-container cs-dashboard cs-container--revocation-page"/>
+        <referenceContainer name="main">
             <block class="Magento\Framework\View\Element\Template"
                    name="revocation.guest.form"
                    template="MageSuite_Revocation::guest/form.phtml">
@@ -13,24 +32,24 @@
                     <argument name="view_model" xsi:type="object">MageSuite\Revocation\ViewModel\GuestForm</argument>
                 </arguments>
             </block>
-        </referenceContainer>
-        <referenceContainer name="form.additional.info">
-            <block class="Magento\ReCaptchaUi\Block\ReCaptcha"
-                   name="recaptcha"
-                   after="-"
-                   template="Magento_ReCaptchaFrontendUi::recaptcha.phtml"
-                   ifconfig="recaptcha_frontend/type_for/revocation">
-                <arguments>
-                    <argument name="recaptcha_for" xsi:type="string">revocation</argument>
-                    <argument name="jsLayout" xsi:type="array">
-                        <item name="components" xsi:type="array">
-                            <item name="recaptcha" xsi:type="array">
-                                <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+            <referenceContainer name="form.additional.info">
+                <block class="Magento\ReCaptchaUi\Block\ReCaptcha"
+                    name="recaptcha"
+                    after="-"
+                    template="Magento_ReCaptchaFrontendUi::recaptcha.phtml"
+                    ifconfig="recaptcha_frontend/type_for/revocation">
+                    <arguments>
+                        <argument name="recaptcha_for" xsi:type="string">revocation</argument>
+                        <argument name="jsLayout" xsi:type="array">
+                            <item name="components" xsi:type="array">
+                                <item name="recaptcha" xsi:type="array">
+                                    <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+                                </item>
                             </item>
-                        </item>
-                    </argument>
-                </arguments>
-            </block>
+                        </argument>
+                    </arguments>
+                </block>
+            </referenceContainer>
         </referenceContainer>
     </body>
 </page>
