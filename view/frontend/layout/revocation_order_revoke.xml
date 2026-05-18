@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
-<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
     <head>
         <title>Revoke Order</title>
         <css src="css/cms.css" />
@@ -33,6 +34,9 @@
                 </arguments>
             </block>
         </referenceContainer>
+
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="dashboard.bottom.wishlist" remove="true"/>
     </body>
 </page>
 
