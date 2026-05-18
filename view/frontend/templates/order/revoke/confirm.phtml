@@ -45,10 +45,18 @@ $items = $viewModel->getOrderItems();
             <tbody>
                 <?php foreach ($items as $item): ?>
                     <tr>
-                        <td><?= $escaper->escapeHtml($item['name']) ?></td>
-                        <td><?= $escaper->escapeHtml($item['sku']) ?></td>
-                        <td><?= $escaper->escapeHtml((string)$item['qty']) ?></td>
-                        <td><?= /* @noEscape */ $item['price'] ?></td>
+                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Product')) ?>:">
+                            <?= $escaper->escapeHtml($item['name']) ?>
+                        </td>
+                        <td data-th="<?= $escaper->escapeHtmlAttr(__('SKU')) ?>:">
+                            <?= $escaper->escapeHtml($item['sku']) ?>
+                        </td>
+                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>:">
+                            <?= $escaper->escapeHtml((string)$item['qty']) ?>
+                        </td>
+                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Price')) ?>:">
+                            <?= /* @noEscape */ $item['price'] ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
