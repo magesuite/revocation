@@ -27,7 +27,7 @@ $items = $viewModel->getOrderItems();
                 </tr>
                 <tr>
                     <th><?= $escaper->escapeHtml(__('Order Date')) ?></th>
-                    <td><?= $escaper->escapeHtml($viewModel->getOrderDate()) ?></td>
+                    <td><?= $escaper->escapeHtml($block->formatDate($viewModel->getOrderDate())) ?></td>
                 </tr>
             </tbody>
         </table>
