@@ -40,6 +40,7 @@
 "Order Revocation","Bestelling herroepen"
 "Order Revocation Confirmation - Order #%order_increment_id","Bevestiging herroeping - Bestelling %order_increment_id"
 "Order revocation is currently disabled.","Herroeping van bestellingen is momenteel uitgeschakeld."
+"Order revocation is not available for pick-in-store orders.","Herroeping van de bestelling is niet beschikbaar voor bestellingen met afhalen in winkel."
 "Order Revocation Notification","Melding bestelling herroepen"
 "Order Revocation Notification - Order #%order_increment_id","Melding bestelling herroepen - Bestelling %order_increment_id"
 "Order revoked by customer on %1.","Bestelling door klant herroepen op %1."

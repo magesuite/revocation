@@ -40,6 +40,7 @@
 "Order Revocation","Revogação da encomenda"
 "Order Revocation Confirmation - Order #%order_increment_id","Confirmação de revogação - Encomenda n.º %order_increment_id"
 "Order revocation is currently disabled.","A revogação de encomendas está atualmente desativada."
+"Order revocation is not available for pick-in-store orders.","A revogação da encomenda não está disponível para encomendas de levantamento em loja."
 "Order Revocation Notification","Notificação de revogação da encomenda"
 "Order Revocation Notification - Order #%order_increment_id","Notificação de revogação da encomenda - Encomenda n.º %order_increment_id"
 "Order revoked by customer on %1.","Encomenda revogada pelo cliente em %1."

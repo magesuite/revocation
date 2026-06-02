@@ -40,6 +40,7 @@
 "Order Revocation","Rétractation de commande"
 "Order Revocation Confirmation - Order #%order_increment_id","Confirmation de rétractation - Commande n° %order_increment_id"
 "Order revocation is currently disabled.","La rétractation de commande est actuellement désactivée."
+"Order revocation is not available for pick-in-store orders.","La rétractation n'est pas disponible pour les commandes en retrait magasin."
 "Order Revocation Notification","Notification de rétractation de commande"
 "Order Revocation Notification - Order #%order_increment_id","Notification de rétractation de commande - Commande n° %order_increment_id"
 "Order revoked by customer on %1.","Commande rétractée par le client le %1."

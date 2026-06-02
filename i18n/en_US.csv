@@ -39,6 +39,7 @@
 "Order Revocation","Order Revocation"
 "Order Revocation Confirmation - Order #%order_increment_id","Order Revocation Confirmation - Order #%order_increment_id"
 "Order revocation is currently disabled.","Order revocation is currently disabled."
+"Order revocation is not available for pick-in-store orders.","Order revocation is not available for pick-in-store orders."
 "Order Revocation Notification","Order Revocation Notification"
 "Order Revocation Notification - Order #%order_increment_id","Order Revocation Notification - Order #%order_increment_id"
 "Order revoked by customer on %1.","Order revoked by customer on %1."
