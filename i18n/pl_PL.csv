@@ -40,6 +40,7 @@
 "Order Revocation","Odstąpienie od zamówienia"
 "Order Revocation Confirmation - Order #%order_increment_id","Potwierdzenie odstąpienia - zamówienie nr %order_increment_id"
 "Order revocation is currently disabled.","Odstąpienie od zamówienia jest obecnie wyłączone."
+"Order revocation is not available for pick-in-store orders.","Odstąpienie od zamówienia nie jest dostępne dla zamówień z odbiorem w sklepie."
 "Order Revocation Notification","Powiadomienie o odstąpieniu od zamówienia"
 "Order Revocation Notification - Order #%order_increment_id","Powiadomienie o odstąpieniu od zamówienia - zamówienie nr %order_increment_id"
 "Order revoked by customer on %1.","Zamówienie odstąpione przez klienta w dniu %1."

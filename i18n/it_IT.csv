@@ -40,6 +40,7 @@
 "Order Revocation","Recesso ordine"
 "Order Revocation Confirmation - Order #%order_increment_id","Conferma recesso - Ordine n. %order_increment_id"
 "Order revocation is currently disabled.","Il recesso dell'ordine è attualmente disattivato."
+"Order revocation is not available for pick-in-store orders.","Il recesso non è disponibile per gli ordini con ritiro in negozio."
 "Order Revocation Notification","Notifica di recesso ordine"
 "Order Revocation Notification - Order #%order_increment_id","Notifica di recesso ordine - Ordine n. %order_increment_id"
 "Order revoked by customer on %1.","Ordine revocato dal cliente il %1."

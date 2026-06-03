@@ -40,6 +40,7 @@
 "Order Revocation","Bestellwiderruf"
 "Order Revocation Confirmation - Order #%order_increment_id","Widerrufsbestätigung - Bestellung #%order_increment_id"
 "Order revocation is currently disabled.","Der Bestellwiderruf ist derzeit deaktiviert."
+"Order revocation is not available for pick-in-store orders.","Der Widerruf ist für Abholbestellungen nicht verfügbar."
 "Order Revocation Notification","Benachrichtigung zum Bestellwiderruf"
 "Order Revocation Notification - Order #%order_increment_id","Benachrichtigung zum Bestellwiderruf - Bestellung #%order_increment_id"
 "Order revoked by customer on %1.","Bestellung vom Kunden am %1 widerrufen."
