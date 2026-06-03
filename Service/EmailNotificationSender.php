@@ -10,7 +10,8 @@ class EmailNotificationSender
         protected \Magento\Framework\Mail\Template\TransportBuilder $transportBuilder,
         protected \MageSuite\Revocation\Helper\Configuration $configuration,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
-        protected \Psr\Log\LoggerInterface $logger
+        protected \Psr\Log\LoggerInterface $logger,
+        protected \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone
     ) {}
 
     public function sendCustomerConfirmation(\Magento\Sales\Api\Data\OrderInterface $order): void
@@ -85,10 +86,14 @@ class EmailNotificationSender
             'order' => $order,
             'order_id' => $order->getId(),
             'order_increment_id' => $order->getIncrementId(),
-            'order_date' => $order->getCreatedAt(),
+            'order_date' => $order->getCreatedAtFormatted(\IntlDateFormatter::MEDIUM),
             'customer_name' => sprintf('%s %s', $order->getCustomerFirstname(), $order->getCustomerLastname()),
             'customer_email' => $order->getCustomerEmail(),
-            'revocation_date' => date('Y-m-d H:i:s'),
+            'revocation_date' => $this->timezone->formatDateTime(
+                $this->timezone->scopeDate(scope: $order->getStore(), includeTime: true),
+                \IntlDateFormatter::MEDIUM,
+                \IntlDateFormatter::MEDIUM
+            ),
             'legal_notice' => $this->configuration->getLegalNoticeText($storeId),
             'store' => $this->storeManager->getStore($storeId),
         ];
