@@ -22,7 +22,7 @@ $viewModel = $block->getViewModel();
             <?= /* @noEscape */ $block->getChildBlock('tooltip')
                 ->setContent($escaper->escapeHtml($viewModel->getReason($order)))
                 ->setAlignment('right')
-                ->setNameInLayout('revocation-tooltip-' . $order->getIncrementId() . '-' . $order->getStoreId())
+                ->setContentId('revocation-tooltip-' . $order->getIncrementId() . '-' . $order->getStoreId())
                 ->toHtml() ?>
         <?php endif; ?>
     <?php endif; ?>

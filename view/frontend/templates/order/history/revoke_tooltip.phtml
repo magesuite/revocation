@@ -1,0 +1,40 @@
+<?php
+/**
+ * Custom template created in order to: Render cs-tooltip for disabled revoke button
+ * with a per-order unique content ID, without modifying MageSuite_ThemeHelpers::tooltip.phtml.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$content = $block->getContent();
+$alignment = $block->getAlignment();
+$contentId = $block->getContentId() ?: uniqid('cs-revocation-tooltip-');
+?>
+<?php if ($content) : ?>
+    <div class="cs-tooltip<?php if ($alignment) : ?> cs-tooltip--<?= $escaper->escapeHtmlAttr($alignment) ?><?php endif; ?>">
+        <button type="button"
+                class="cs-tooltip__trigger"
+                aria-expanded="false"
+                aria-controls="<?= $escaper->escapeHtmlAttr($contentId) ?>"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Tooltip')) ?>">
+            <?= /* @noEscape */ $block->getLayout()
+                ->createBlock(\MageSuite\ThemeHelpers\Block\Icon::class)
+                ->setIconUrl('images/icons/tooltip/icon-tooltip-info.svg')
+                ->setCssClass('cs-tooltip__trigger-icon')
+                ->setInlined(true)
+                ->setLazyLoaded(true)
+                ->toHtml() ?>
+        </button>
+        <div id="<?= $escaper->escapeHtmlAttr($contentId) ?>"
+             class="cs-tooltip__content"
+             aria-hidden="true">
+            <div class="cs-tooltip__content-marker">
+                <div class="cs-tooltip__content-text"><?= $escaper->escapeHtml($content) ?></div>
+            </div>
+            <button type="button"
+                    class="cs-tooltip__close"
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Close tooltip')) ?>"></button>
+        </div>
+    </div>
+<?php endif; ?>

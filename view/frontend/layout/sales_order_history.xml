@@ -10,7 +10,7 @@
                 <arguments>
                     <argument name="view_model" xsi:type="object">MageSuite\Revocation\ViewModel\Order</argument>
                 </arguments>
-                <block class="Magento\Framework\View\Element\Template" name="revocation.column.data.tooltip" as="tooltip" template="MageSuite_ThemeHelpers::tooltip.phtml"/>
+                <block class="Magento\Framework\View\Element\Template" name="revocation.column.data.tooltip" as="tooltip" template="MageSuite_Revocation::order/history/revoke_tooltip.phtml"/>
             </block>
         </referenceBlock>
     </body>
