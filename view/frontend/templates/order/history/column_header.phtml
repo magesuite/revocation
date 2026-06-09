@@ -1,6 +1,9 @@
 <?php
-/* @var $block \Magento\Sales\Block\Order\History\Container */
+/**
+ * @var \Magento\Sales\Block\Order\History\Container $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
 ?>
-<th data-th="<?= $block->escapeHtml(__('Revoke order')) ?>" class="col created-date">
-    <?= $block->escapeHtml(__('Revoke order')) ?>
+<th data-th="<?= $escaper->escapeHtml(__('Revoke order')) ?>" class="col created-date cs-dashboard__revocation-header">
+    <?= $escaper->escapeHtml(__('Revoke order')) ?>
 </th>
