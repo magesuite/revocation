@@ -80,7 +80,7 @@ $items = $viewModel->getOrderItems();
     <form action="<?= $escaper->escapeUrl($viewModel->getGuestConfirmUrl()) ?>" method="post" id="guest-revocation-confirm-form">
         <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
         <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr((int)$order->getId()) ?>"/>
-        <input type="hidden" name="token" value="<?= $escaper->escapeHtmlAttr((string)$order->getProtectCode()) ?>"/>
+        <input type="hidden" name="access_token" value="<?= $escaper->escapeHtmlAttr($viewModel->getGuestAccessToken()) ?>"/>
 
         <div class="legal-notice">
             <p><?= $escaper->escapeHtml(__("By clicking on 'Confirm cancellation', you declare your cancellation")) ?></p>

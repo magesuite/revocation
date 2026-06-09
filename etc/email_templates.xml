@@ -2,5 +2,6 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
     <template id="revocation_email_customer_template" label="Revocation Customer Confirmation" file="customer_revocation_confirmation.html" type="html" module="MageSuite_Revocation" area="frontend"/>
     <template id="revocation_email_admin_template" label="Revocation Admin Notification" file="admin_revocation_notification.html" type="html" module="MageSuite_Revocation" area="frontend"/>
+    <template id="revocation_email_guest_access_link_template" label="Revocation Guest Access Link" file="customer_revocation_access_link.html" type="html" module="MageSuite_Revocation" area="frontend"/>
 </config>
 

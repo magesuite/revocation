@@ -11,7 +11,7 @@ namespace MageSuite\Revocation\Test\Integration\Controller\Order;
  */
 class RevokeTest extends \Magento\TestFramework\TestCase\AbstractController
 {
-    protected \Magento\Customer\Model\Session $customerSession;
+    protected ?\Magento\Customer\Model\Session $customerSession = null;
 
     protected function setUp(): void
     {
