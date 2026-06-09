@@ -46,6 +46,16 @@
                     <label>Admin Notification Email Template</label>
                     <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
                 </field>
+                <field id="guest_access_link_template" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guest Access Link Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <comment>Email sent to guest customers with a one-time link that grants access to the revocation page.</comment>
+                </field>
+                <field id="guest_access_link_ttl_hours" translate="label comment" type="text" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guest Access Link Validity (hours)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>How long the one-time access link sent by email remains valid before it expires. Default: 24 hours.</comment>
+                </field>
             </group>
             <group id="legal" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Legal</label>

@@ -8,14 +8,14 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
 {
     public function __construct(
         protected \MageSuite\Revocation\Service\GuestOrderResolver $guestOrderResolver,
+        protected \MageSuite\Revocation\Service\EmailNotificationSender $emailNotificationSender,
         protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\App\RequestInterface $request,
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
-        protected \Magento\Framework\View\Result\PageFactory $resultPageFactory,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         protected \Magento\Framework\Validator\EmailAddress $emailValidator,
-        protected \Magento\Framework\Registry $coreRegistry
+        protected \Psr\Log\LoggerInterface $logger
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
@@ -33,27 +33,39 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
             return $resultRedirect;
         }
 
+        $this->dispatchAccessLinkIfOrderExists($email, $incrementId);
+
+        $this->messageManager->addSuccessMessage(
+            __('If the provided email and order number match an order in our system, you will receive an email with instructions to continue the revocation. Please check your inbox.')
+        );
+
+        return $resultRedirect;
+    }
+
+    protected function dispatchAccessLinkIfOrderExists(string $email, string $incrementId): void
+    {
         try {
             $order = $this->guestOrderResolver->resolve($email, $incrementId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
-            $this->messageManager->addErrorMessage($e->getMessage());
-            return $resultRedirect;
+            $this->logger->info(
+                'Revocation guest lookup did not match any order; no access link email dispatched.'
+            );
+            return;
         }
 
         $validationResult = $this->validator->validate($order);
 
         if (!$validationResult->isValid()) {
-            foreach ($validationResult->getErrors() as $error) {
-                $this->messageManager->addErrorMessage($error);
-            }
-
-            return $resultRedirect;
+            $this->logger->info(
+                'Revocation guest lookup matched an order that is not eligible for revocation; no access link email dispatched.',
+                [
+                    'order_id' => $order->getEntityId(),
+                    'errors' => array_map('strval', $validationResult->getErrors()),
+                ]
+            );
+            return;
         }
 
-        $this->coreRegistry->register('current_order', $order);
-        $resultPage = $this->resultPageFactory->create();
-        $resultPage->getConfig()->getTitle()->set(__('Confirm Revocation - Order #%1', $order->getIncrementId()));
-
-        return $resultPage;
+        $this->emailNotificationSender->sendGuestAccessLink($order);
     }
 }

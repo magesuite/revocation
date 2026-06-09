@@ -81,6 +81,11 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
         return $this->urlBuilder->getUrl('revocation/guest/confirm');
     }
 
+    public function getGuestAccessToken(): string
+    {
+        return (string)$this->coreRegistry->registry('current_revocation_access_token');
+    }
+
     protected function formatPrice(float $amount): string
     {
         return $this->pricingHelper->currency($amount, true, false);

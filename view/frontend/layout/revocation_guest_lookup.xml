@@ -27,7 +27,8 @@
         <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\Template"
                    name="revocation.guest.confirm"
-                   template="MageSuite_Revocation::guest/confirm.phtml">
+                   template="MageSuite_Revocation::guest/confirm.phtml"
+                   cacheable="false">
                 <arguments>
                     <argument name="view_model" xsi:type="object">MageSuite\Revocation\ViewModel\Confirmation</argument>
                 </arguments>

@@ -11,6 +11,8 @@
                 <sender_identity>general</sender_identity>
                 <customer_template>revocation_email_customer_confirmation_template</customer_template>
                 <admin_template>revocation_email_admin_notification_template</admin_template>
+                <guest_access_link_template>revocation_email_guest_access_link_template</guest_access_link_template>
+                <guest_access_link_ttl_hours>24</guest_access_link_ttl_hours>
             </email>
             <legal>
                 <legal_notice>Your revocation has been received and processed. According to the applicable consumer protection law, you have the right to revoke your order within 14 days without giving any reason. If you have any questions, please contact our customer service.</legal_notice>
