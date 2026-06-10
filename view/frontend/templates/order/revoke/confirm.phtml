@@ -89,7 +89,7 @@ $items = $viewModel->getOrderItems();
             <p><?= $escaper->escapeHtml(__("By clicking on 'Confirm cancellation', you declare your cancellation")) ?></p>
             <?php $legalNotice = $viewModel->getLegalNoticeText(); ?>
             <?php if ($legalNotice): ?>
-                <p class="legal-text"><?= $escaper->escapeHtml($legalNotice) ?></p>
+                <p class="legal-text"><?= /* @noEscape */ $legalNotice ?></p>
             <?php endif; ?>
         </div>
 
