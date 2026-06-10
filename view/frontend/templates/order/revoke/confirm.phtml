@@ -13,100 +13,110 @@ if (!$order) {
 
 $items = $viewModel->getOrderItems();
 ?>
-<div class="<?= $escaper->escapeHtmlAttr('cs-revocation cs-revocation--confirmation') ?>">
-    <h2><?= $escaper->escapeHtml(__('Order Summary')) ?></h2>
-
-    <div class="table-wrapper">
-        <table class="data table order-summary">
-            <tbody>
-                <tr>
-                    <th><?= $escaper->escapeHtml(__('Order Number')) ?></th>
-                    <td>#<?= $escaper->escapeHtml($viewModel->getOrderIncrementId()) ?></td>
-                </tr>
-                <tr>
-                    <th><?= $escaper->escapeHtml(__('Order Date')) ?></th>
-                    <td><?= $escaper->escapeHtml($block->formatDate($viewModel->getOrderDate())) ?></td>
-                </tr>
-            </tbody>
-        </table>
+<div class="cs-revocation cs-revocation--confirmation">
+    <div class="block block-reservation-summary">
+        <div class="block-title">
+            <strong><?= $escaper->escapeHtml(__('Order Summary')) ?></strong>
+        </div>
+        <div class="block-content">
+            <dl class="order-summary">
+                <dt><?= $escaper->escapeHtml(__('Order Number')) ?></dt>
+                <dd>#<?= $escaper->escapeHtml($viewModel->getOrderIncrementId()) ?></dd>
+                <dt><?= $escaper->escapeHtml(__('Order Date')) ?></dt>
+                <dd><?= $escaper->escapeHtml($block->formatDate($viewModel->getOrderDate())) ?></dd>
+            </dl>
+        </div>
     </div>
 
-    <h3><?= $escaper->escapeHtml(__('Ordered Products')) ?></h3>
-    <div class="table-wrapper">
-        <table class="data table order-items">
-            <thead>
-                <tr>
-                    <th><?= $escaper->escapeHtml(__('Product')) ?></th>
-                    <th><?= $escaper->escapeHtml(__('SKU')) ?></th>
-                    <th><?= $escaper->escapeHtml(__('Qty')) ?></th>
-                    <th><?= $escaper->escapeHtml(__('Price (incl. tax)')) ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($items as $item): ?>
-                    <tr>
-                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Product')) ?>:">
-                            <?= $escaper->escapeHtml($item['name']) ?>
-                        </td>
-                        <td data-th="<?= $escaper->escapeHtmlAttr(__('SKU')) ?>:">
-                            <?= $escaper->escapeHtml($item['sku']) ?>
-                        </td>
-                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>:">
-                            <?= $escaper->escapeHtml((string)$item['qty']) ?>
-                        </td>
-                        <td data-th="<?= $escaper->escapeHtmlAttr(__('Price')) ?>:">
-                            <?= /* @noEscape */ $item['price'] ?>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="3"><?= $escaper->escapeHtml(__('Subtotal (incl. tax)')) ?></th>
-                    <td><?= /* @noEscape */ $viewModel->getSubtotal() ?></td>
-                </tr>
-                <tr>
-                    <th colspan="3"><?= $escaper->escapeHtml(__('Shipping (incl. tax)')) ?></th>
-                    <td><?= /* @noEscape */ $viewModel->getShippingAmount() ?></td>
-                </tr>
-                <tr>
-                    <th colspan="3"><?= $escaper->escapeHtml(__('Tax')) ?></th>
-                    <td><?= /* @noEscape */ $viewModel->getTaxAmount() ?></td>
-                </tr>
-                <tr class="grand-total">
-                    <th colspan="3"><?= $escaper->escapeHtml(__('Grand Total')) ?></th>
-                    <td><?= /* @noEscape */ $viewModel->getGrandTotal() ?></td>
-                </tr>
-            </tfoot>
-        </table>
+    <div class="block block-ordered-products">
+        <div class="block-title">
+            <strong><?= $escaper->escapeHtml(__('Ordered Products')) ?></strong>
+        </div>
+        <div class="block-content">
+            <div class="table-wrapper">
+                <table class="data table order-items">
+                    <thead>
+                        <tr>
+                            <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('SKU')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Qty')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Price (incl. tax)')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($items as $item): ?>
+                            <tr>
+                                <td data-th="<?= $escaper->escapeHtmlAttr(__('Product')) ?>">
+                                    <?= $escaper->escapeHtml($item['name']) ?>
+                                </td>
+                                <td data-th="<?= $escaper->escapeHtmlAttr(__('SKU')) ?>">
+                                    <?= $escaper->escapeHtml($item['sku']) ?>
+                                </td>
+                                <td data-th="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>">
+                                    <?= $escaper->escapeHtml((string)$item['qty']) ?>
+                                </td>
+                                <td data-th="<?= $escaper->escapeHtmlAttr(__('Price')) ?>">
+                                    <?= /* @noEscape */ $item['price'] ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3"><?= $escaper->escapeHtml(__('Subtotal (incl. tax)')) ?></th>
+                            <td><?= /* @noEscape */ $viewModel->getSubtotal() ?></td>
+                        </tr>
+                        <tr>
+                            <th colspan="3"><?= $escaper->escapeHtml(__('Shipping (incl. tax)')) ?></th>
+                            <td><?= /* @noEscape */ $viewModel->getShippingAmount() ?></td>
+                        </tr>
+                        <tr>
+                            <th colspan="3"><?= $escaper->escapeHtml(__('Tax')) ?></th>
+                            <td><?= /* @noEscape */ $viewModel->getTaxAmount() ?></td>
+                        </tr>
+                        <tr class="grand-total">
+                            <th colspan="3"><?= $escaper->escapeHtml(__('Grand Total')) ?></th>
+                            <td><?= /* @noEscape */ $viewModel->getGrandTotal() ?></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <form action="<?= $escaper->escapeUrl($viewModel->getConfirmUrl()) ?>" method="post" id="revocation-confirm-form">
-        <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
-        <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr((string)$order->getEntityId()) ?>"/>
-
-        <div class="legal-notice">
-            <p><?= $escaper->escapeHtml(__("By clicking on 'Confirm cancellation', you declare your cancellation")) ?></p>
-            <?php $legalNotice = $viewModel->getLegalNoticeText(); ?>
-            <?php if ($legalNotice): ?>
-                <p class="legal-text"><?= /* @noEscape */ $legalNotice ?></p>
-            <?php endif; ?>
+    <div class="block block-confirm-cancellation">
+        <div class="block-title">
+            <strong><?= $escaper->escapeHtml(__('Confirm cancellation')) ?></strong>
         </div>
+        <div class="block-content">
+            <form action="<?= $escaper->escapeUrl($viewModel->getConfirmUrl()) ?>" method="post" id="revocation-confirm-form">
+                <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="order_id" value="<?= $escaper->escapeHtmlAttr((string)$order->getEntityId()) ?>"/>
 
-        <div class="actions-toolbar cs-revocation__actions">
-            <div class="primary">
-                <button type="submit"
-                        class="action primary cs-revocation__submit"
-                        title="<?= $escaper->escapeHtmlAttr(__('Confirm cancellation')) ?>">
-                    <span><?= $escaper->escapeHtml(__('Confirm cancellation')) ?></span>
-                </button>
-            </div>
-            <div class="secondary">
-                <a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>"
-                   class="action back cs-revocation__back">
-                    <span><?= $escaper->escapeHtml(__('Back to Orders')) ?></span>
-                </a>
-            </div>
+                <div class="legal-notice">
+                    <p><?= $escaper->escapeHtml(__("By clicking on 'Confirm cancellation', you declare your cancellation")) ?></p>
+                    <?php $legalNotice = $viewModel->getLegalNoticeText(); ?>
+                    <?php if ($legalNotice): ?>
+                        <p class="legal-text"><?= /* @noEscape */ $legalNotice ?></p>
+                    <?php endif; ?>
+                </div>
+
+                <div class="actions-toolbar cs-revocation__actions">
+                    <div class="primary">
+                        <button type="submit"
+                                class="action primary cs-revocation__submit"
+                                title="<?= $escaper->escapeHtmlAttr(__('Confirm cancellation')) ?>">
+                            <span><?= $escaper->escapeHtml(__('Confirm cancellation')) ?></span>
+                        </button>
+                    </div>
+                    <div class="secondary">
+                        <a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>"
+                           class="action back cs-revocation__back">
+                            <span><?= $escaper->escapeHtml(__('Back to Orders')) ?></span>
+                        </a>
+                    </div>
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>

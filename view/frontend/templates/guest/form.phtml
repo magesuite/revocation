@@ -6,7 +6,7 @@
  */
 $viewModel = $block->getViewModel();
 ?>
-<div class="<?= $escaper->escapeHtmlAttr('cs-revocation cs-revocation--guest guest-revocation-form') ?>">
+<div class="block cs-revocation cs-revocation--guest guest-revocation-form">
     <form action="<?= $escaper->escapeUrl($viewModel->getFormActionUrl()) ?>" method="post" id="guest-revocation-form" class="form">
         <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
 
