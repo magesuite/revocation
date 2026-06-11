@@ -7,7 +7,7 @@
 $viewModel = $block->getViewModel();
 ?>
 <?php $order = $block->getOrder(); ?>
-<td data-th="<?= $escaper->escapeHtml(__('Created At')) ?>" class="col created-date cs-dashboard__revocation-cell">
+<td data-th="<?= $escaper->escapeHtml(__('Created At')) ?>" class="col created-date cs-revocation__orders-table-cell">
     <?php if ($order): ?>
         <?php if ($viewModel->isValid($order)): ?>
             <a href="<?= $escaper->escapeUrl($viewModel->getRevocationUrl($order)) ?>"
@@ -22,7 +22,7 @@ $viewModel = $block->getViewModel();
             <?= /* @noEscape */ $block->getChildBlock('tooltip')
                 ->setContent($escaper->escapeHtml($viewModel->getReason($order)))
                 ->setAlignment('right')
-                ->setNameInLayout('revocation-tooltip-' . $order->getIncrementId() . '-' . $order->getStoreId())
+                ->setContentId('revocation-tooltip-' . $order->getIncrementId() . '-' . $order->getStoreId())
                 ->toHtml() ?>
         <?php endif; ?>
     <?php endif; ?>
