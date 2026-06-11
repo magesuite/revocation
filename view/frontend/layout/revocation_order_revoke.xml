@@ -24,7 +24,7 @@
                 </argument>
             </action>
         </referenceBlock>
-        <referenceContainer name="main.content" htmlClass="cs-container cs-dashboard cs-container--revocation-page"/>
+        <referenceContainer name="main.content" htmlClass="cs-container cs-dashboard cs-container--revocation-page page-main"/>
         <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\Template"
                    name="revocation.order.confirm"
@@ -35,7 +35,6 @@
             </block>
         </referenceContainer>
 
-        <referenceBlock name="page.main.title" remove="true"/>
         <referenceContainer name="dashboard.bottom.wishlist" remove="true"/>
     </body>
 </page>
