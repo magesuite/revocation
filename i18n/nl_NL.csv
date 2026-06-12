@@ -76,6 +76,7 @@
 "Subtotal (incl. tax)","Subtotaal (incl. btw)"
 "Tax","Btw"
 "The revocation period has expired.","De herroepingstermijn is verstreken."
+"The revocation period of %1 days has expired. The order was placed %2 days ago.","De herroepingstermijn van %1 dagen is verstreken. De bestelling is %2 dagen geleden geplaatst."
 "This link is valid for %hours hours.","Deze link is %hours uur geldig."
 "This order has already been revoked.","Deze bestelling is al herroepen."
 "This order is not eligible for revocation.","Deze bestelling komt niet in aanmerking voor herroeping."

@@ -76,6 +76,7 @@
 "Subtotal (incl. tax)","Suma częściowa (brutto)"
 "Tax","Podatek"
 "The revocation period has expired.","Termin odstąpienia minął."
+"The revocation period of %1 days has expired. The order was placed %2 days ago.","Termin odstąpienia %1 dni minął. Zamówienie zostało złożone %2 dni temu."
 "This link is valid for %hours hours.","Ten link jest ważny przez %hours godzin."
 "This order has already been revoked.","To zamówienie zostało już odstąpione."
 "This order is not eligible for revocation.","Od tego zamówienia nie można odstąpić."

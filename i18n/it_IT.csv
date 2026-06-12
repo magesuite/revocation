@@ -76,6 +76,7 @@
 "Subtotal (incl. tax)","Subtotale (IVA incl.)"
 "Tax","Imposta"
 "The revocation period has expired.","Il termine di recesso è scaduto."
+"The revocation period of %1 days has expired. The order was placed %2 days ago.","Il termine di recesso di %1 giorni è scaduto. L'ordine è stato effettuato %2 giorni fa."
 "This link is valid for %hours hours.","Questo link è valido per %hours ore."
 "This order has already been revoked.","Questo ordine è già stato revocato."
 "This order is not eligible for revocation.","Questo ordine non può essere revocato."

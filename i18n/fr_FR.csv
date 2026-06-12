@@ -76,6 +76,7 @@
 "Subtotal (incl. tax)","Sous-total TTC"
 "Tax","TVA"
 "The revocation period has expired.","Le délai de rétractation est expiré."
+"The revocation period of %1 days has expired. The order was placed %2 days ago.","Le délai de rétractation de %1 jours est expiré. La commande a été passée il y a %2 jours."
 "This link is valid for %hours hours.","Ce lien est valable pendant %hours heures."
 "This order has already been revoked.","Cette commande a déjà été rétractée."
 "This order is not eligible for revocation.","Cette commande ne peut pas être rétractée."
