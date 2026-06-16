@@ -7,7 +7,7 @@
 $viewModel = $block->getViewModel();
 ?>
 <?php $order = $block->getOrder(); ?>
-<td data-th="<?= $escaper->escapeHtml(__('Created At')) ?>" class="col created-date cs-revocation__orders-table-cell">
+<td data-th="<?= $escaper->escapeHtml(__('Revoke order')) ?>" class="col created-date cs-dashboard__revocation-cell">
     <?php if ($order): ?>
         <?php if ($viewModel->isValid($order)): ?>
             <a href="<?= $escaper->escapeUrl($viewModel->getRevocationUrl($order)) ?>"
