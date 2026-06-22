@@ -4,4 +4,3 @@
     <template id="revocation_email_admin_template" label="Revocation Admin Notification" file="admin_revocation_notification.html" type="html" module="MageSuite_Revocation" area="frontend"/>
     <template id="revocation_email_guest_access_link_template" label="Revocation Guest Access Link" file="customer_revocation_access_link.html" type="html" module="MageSuite_Revocation" area="frontend"/>
 </config>
-

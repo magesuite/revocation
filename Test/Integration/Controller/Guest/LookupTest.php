@@ -206,4 +206,3 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         return reset($orders);
     }
 }
-

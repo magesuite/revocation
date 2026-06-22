@@ -15,4 +15,3 @@ class GuestForm implements \Magento\Framework\View\Element\Block\ArgumentInterfa
         return $this->urlBuilder->getUrl('revocation/guest/lookup');
     }
 }
-

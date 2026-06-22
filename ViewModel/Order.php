@@ -29,4 +29,3 @@ class Order implements \Magento\Framework\View\Element\Block\ArgumentInterface
         ]);
     }
 }
-
