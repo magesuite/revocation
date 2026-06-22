@@ -16,14 +16,24 @@ $viewModel = $block->getViewModel();
                 <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
             </a>
         <?php else: ?>
-            <span class="action revoke disabled">
-                <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
-            </span>
-            <?= /* @noEscape */ $block->getChildBlock('tooltip')
-                ->setContent($escaper->escapeHtml($viewModel->getReason($order)))
-                ->setAlignment('right')
-                ->setContentId('revocation-tooltip-' . $order->getIncrementId() . '-' . $order->getStoreId())
-                ->toHtml() ?>
+            <div class="cs-dashboard__revocation-inner-wrapper">
+                <span class="action revoke disabled">
+                    <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
+                </span>
+                <button type="button"
+                        data-role="revocation-modal-trigger"
+                        data-reason="<?= $escaper->escapeHtmlAttr($viewModel->getReason($order)) ?>"
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Cannot revoke order #%1', $order->getIncrementId())) ?>"
+                        class="cs-tooltip__trigger">
+                    <?= /* @noEscape */ $block->getLayout()
+                        ->createBlock(\MageSuite\ThemeHelpers\Block\Icon::class)
+                        ->setIconUrl('images/icons/tooltip/icon-tooltip-info.svg')
+                        ->setCssClass('cs-tooltip__trigger-icon')
+                        ->setInlined(true)
+                        ->setLazyLoaded(true)
+                        ->toHtml() ?>
+                </button>
+            </div>
         <?php endif; ?>
     <?php endif; ?>
 </td>

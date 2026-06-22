@@ -91,4 +91,3 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
         return $this->pricingHelper->currency($amount, true, false);
     }
 }
-

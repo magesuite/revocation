@@ -65,4 +65,3 @@ class RevokeTest extends \Magento\TestFramework\TestCase\AbstractController
         return reset($orders);
     }
 }
-

@@ -24,4 +24,3 @@ class Index implements \Magento\Framework\App\Action\HttpGetActionInterface
         return $resultPage;
     }
 }
-

@@ -4,6 +4,8 @@
 "Back","Zurück"
 "Back to Orders","Zurück zu Bestellungen"
 "By clicking on 'Confirm cancellation', you declare your cancellation","Durch Klick auf 'Widerruf bestätigen' erklären Sie den Widerruf"
+"Cannot revoke order","Bestellung kann nicht widerrufen werden"
+"Cannot revoke order #%1","Bestellung #%1 kann nicht widerrufen werden"
 "Confirm cancellation","Widerruf bestätigen"
 "Confirm Revocation","Widerruf bestätigen"
 "Confirm Revocation - Order #%1","Widerruf bestätigen - Bestellung #%1"
