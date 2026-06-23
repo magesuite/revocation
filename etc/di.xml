@@ -21,6 +21,7 @@
         <arguments>
             <argument name="validators" xsi:type="array">
                 <item name="is_revoke_enabled" xsi:type="object">MageSuite\Revocation\Model\Validator\IsRevokeEnabled</item>
+                <item name="order_state" xsi:type="object">MageSuite\Revocation\Model\Validator\OrderState</item>
                 <item name="in_store_pickup" xsi:type="object">MageSuite\Revocation\Model\Validator\InStorePickup</item>
                 <item name="revocation_period_days" xsi:type="object">MageSuite\Revocation\Model\Validator\RevocationPeriodDays</item>
             </argument>
