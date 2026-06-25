@@ -54,6 +54,22 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
         return $this->formatPrice((float)$this->getOrder()->getShippingInclTax());
     }
 
+    public function getDiscountAmount(): ?string
+    {
+        $discountAmount = (float)$this->getOrder()->getDiscountAmount();
+
+        if ($discountAmount === 0.0) {
+            return null;
+        }
+
+        return $this->formatPrice($discountAmount);
+    }
+
+    public function getCouponCode(): string
+    {
+        return (string)$this->getOrder()->getCouponCode();
+    }
+
     public function getTaxAmount(): string
     {
         return $this->formatPrice((float)$this->getOrder()->getTaxAmount());
