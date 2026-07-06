@@ -14,7 +14,8 @@ class Revoke implements \Magento\Sales\Controller\OrderInterface, \Magento\Frame
         protected \Magento\Framework\View\Result\PageFactory $resultPageFactory,
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
         protected \Magento\Framework\App\RequestInterface $request,
-        protected \Magento\Framework\Registry $coreRegistry
+        protected \Magento\Framework\Registry $coreRegistry,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
@@ -32,6 +33,10 @@ class Revoke implements \Magento\Sales\Controller\OrderInterface, \Magento\Frame
             $order = $this->orderRepository->get($orderId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
             $this->messageManager->addErrorMessage(__('Order not found.'));
+            return $resultRedirect;
+        }
+
+        if (!$this->configuration->isEnabled((int)$order->getStoreId())) {
             return $resultRedirect;
         }
 

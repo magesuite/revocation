@@ -9,12 +9,12 @@ class Confirm implements \Magento\Framework\App\Action\HttpPostActionInterface
     public function __construct(
         protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
         protected \MageSuite\Revocation\Model\Processor\ProcessorInterface $revocationProcessor,
-        protected \MageSuite\Revocation\Service\GuestAccessTokenManager $accessTokenManager,
+        protected \MageSuite\Revocation\Service\GuestTokenOrderResolver $tokenOrderResolver,
         protected \Magento\Customer\Model\Session $customerSession,
-        protected \Magento\Sales\Api\OrderRepositoryInterface $orderRepository,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         protected \Magento\Framework\App\RequestInterface $request,
-        protected \Magento\Framework\Message\ManagerInterface $messageManager
+        protected \Magento\Framework\Message\ManagerInterface $messageManager,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
@@ -32,20 +32,17 @@ class Confirm implements \Magento\Framework\App\Action\HttpPostActionInterface
             return $resultRedirect;
         }
 
-        $payload = $this->accessTokenManager->validate($accessToken);
+        $order = $this->tokenOrderResolver->resolve($accessToken, $orderId);
 
-        if (empty($payload) || (int)$payload['order_id'] !== $orderId) {
+        if ($order === null) {
             $this->messageManager->addErrorMessage(
                 __('This revocation link is invalid or has expired. Please request a new one.')
             );
             return $resultRedirect;
         }
 
-        try {
-            $order = $this->orderRepository->get($orderId);
-        } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
-            $this->messageManager->addErrorMessage(__('Order not found.'));
-            return $resultRedirect;
+        if (!$this->configuration->isEnabled((int)$order->getStoreId())) {
+            return $this->resultRedirectFactory->create()->setPath('/');
         }
 
         $validationResult = $this->validator->validate($order);

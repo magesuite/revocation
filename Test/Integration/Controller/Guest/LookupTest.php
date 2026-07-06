@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace MageSuite\Revocation\Test\Integration\Controller\Guest;
 
-/**
- * @magentoDbIsolation enabled
- * @magentoAppIsolation enabled
- * @magentoAppArea frontend
- */
+#[\Magento\TestFramework\Fixture\DbIsolation(true)]
+#[\Magento\TestFramework\Fixture\AppIsolation(true)]
+#[\Magento\TestFramework\Fixture\AppArea('frontend')]
 class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 {
     protected function setUp(): void
@@ -25,10 +23,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         );
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     * @magentoConfigFixture default_store revocation/general/revocation_period 14
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REVOCATION_PERIOD, 14, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     public function testGuestFormPageRenders(): void
     {
         $this->dispatch('revocation/guest/index');
@@ -37,11 +33,9 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertStringContainsString('Revoke Your Order', $this->getResponse()->getBody());
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     * @magentoConfigFixture default_store revocation/general/revocation_period 14
-     * @magentoDataFixture Magento/Sales/_files/order.php
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REVOCATION_PERIOD, 14, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
     public function testLookupWithValidCredentialsRedirectsAndDoesNotLeakOrderData(): void
     {
         $order = $this->getOrder('100000001');
@@ -58,10 +52,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertStringNotContainsString($order->getIncrementId(), $this->getResponse()->getBody());
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     * @magentoDataFixture Magento/Sales/_files/order.php
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
     public function testGuestOrderResolverFindsFixtureOrder(): void
     {
         $order = $this->getOrder('100000001');
@@ -76,13 +68,11 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         );
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     * @magentoConfigFixture default_store revocation/email/sender_identity general
-     * @magentoConfigFixture default_store revocation/email/guest_access_link_template revocation_email_guest_access_link_template
-     * @magentoConfigFixture default_store revocation/email/guest_access_link_ttl_hours 24
-     * @magentoDataFixture Magento/Sales/_files/order.php
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_EMAIL_SENDER, 'general', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_GUEST_ACCESS_LINK_EMAIL_TEMPLATE, 'revocation_email_guest_access_link_template', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_GUEST_ACCESS_LINK_TTL_HOURS, 24, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
     public function testEmailNotificationSenderDispatchesAccessLinkMessage(): void
     {
         $order = $this->getOrder('100000001');
@@ -109,11 +99,9 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertMatchesRegularExpression('#revocation/guest/access[/?][^"\s]*token#', $body);
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     * @magentoConfigFixture default_store revocation/email/sender_identity general
-     * @magentoConfigFixture default_store revocation/email/guest_access_link_template revocation_email_guest_access_link_template
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_EMAIL_SENDER, 'general', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_GUEST_ACCESS_LINK_EMAIL_TEMPLATE, 'revocation_email_guest_access_link_template', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     public function testLookupWithUnknownCredentialsDoesNotDispatchEmail(): void
     {
         $transportBuilder = $this->_objectManager->get(
@@ -135,13 +123,11 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         );
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 0
-     * @magentoConfigFixture default_store revocation/email/sender_identity general
-     * @magentoConfigFixture default_store revocation/email/guest_access_link_template revocation_email_guest_access_link_template
-     * @magentoDataFixture Magento/Sales/_files/order.php
-     */
-    public function testLookupDoesNotDispatchEmailForOrderThatFailsValidation(): void
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 0, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_EMAIL_SENDER, 'general', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_GUEST_ACCESS_LINK_EMAIL_TEMPLATE, 'revocation_email_guest_access_link_template', \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
+    public function testLookupWhenRevocationDisabledRedirectsWithoutDispatchingEmail(): void
     {
         $order = $this->getOrder('100000001');
 
@@ -157,16 +143,14 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $this->dispatch('revocation/guest/lookup');
 
-        $this->assertRedirect($this->stringContains('revocation/guest/index'));
+        $this->assertRedirect();
         $this->assertNull(
             $transportBuilder->getSentMessage(),
-            'No email should be dispatched for an order that the module would reject (revocation disabled).'
+            'No email should be dispatched when the revocation feature is disabled.'
         );
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     public function testLookupWithInvalidCredentialsRedirects(): void
     {
         $this->getRequest()->setMethod('POST');
@@ -180,9 +164,7 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
     }
 
-    /**
-     * @magentoConfigFixture default_store revocation/general/is_enabled 1
-     */
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     public function testLookupWithEmptyFieldsRedirects(): void
     {
         $this->getRequest()->setMethod('POST');

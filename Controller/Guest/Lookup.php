@@ -15,11 +15,16 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         protected \Magento\Framework\Validator\EmailAddress $emailValidator,
-        protected \Psr\Log\LoggerInterface $logger
+        protected \Psr\Log\LoggerInterface $logger,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
     {
+        if (!$this->configuration->isEnabled()) {
+            return $this->resultRedirectFactory->create()->setPath('/');
+        }
+
         if ($this->customerSession->isLoggedIn()) {
             return $this->resultRedirectFactory->create()->setPath('sales/order/history');
         }
