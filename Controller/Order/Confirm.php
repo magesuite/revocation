@@ -13,7 +13,8 @@ class Confirm implements \Magento\Sales\Controller\OrderInterface, \Magento\Fram
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         protected \Magento\Sales\Api\OrderRepositoryInterface $orderRepository,
-        protected \Magento\Sales\Controller\AbstractController\OrderViewAuthorizationInterface $orderViewAuthorization
+        protected \Magento\Sales\Controller\AbstractController\OrderViewAuthorizationInterface $orderViewAuthorization,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
@@ -31,6 +32,10 @@ class Confirm implements \Magento\Sales\Controller\OrderInterface, \Magento\Fram
             $order = $this->orderRepository->get($orderId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
             $this->messageManager->addErrorMessage(__('Order not found.'));
+            return $resultRedirect;
+        }
+
+        if (!$this->configuration->isEnabled((int)$order->getStoreId())) {
             return $resultRedirect;
         }
 

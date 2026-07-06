@@ -9,11 +9,16 @@ class Index implements \Magento\Framework\App\Action\HttpGetActionInterface
     public function __construct(
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\View\Result\PageFactory $resultPageFactory,
-        protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory
+        protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
     {
+        if (!$this->configuration->isEnabled()) {
+            return $this->resultRedirectFactory->create()->setPath('/');
+        }
+
         if ($this->customerSession->isLoggedIn()) {
             return $this->resultRedirectFactory->create()->setPath('sales/order/history');
         }

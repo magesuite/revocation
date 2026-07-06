@@ -7,15 +7,15 @@ namespace MageSuite\Revocation\Controller\Guest;
 class Access implements \Magento\Framework\App\Action\HttpGetActionInterface
 {
     public function __construct(
-        protected \MageSuite\Revocation\Service\GuestAccessTokenManager $accessTokenManager,
+        protected \MageSuite\Revocation\Service\GuestTokenOrderResolver $tokenOrderResolver,
         protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
-        protected \Magento\Sales\Api\OrderRepositoryInterface $orderRepository,
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\App\RequestInterface $request,
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
         protected \Magento\Framework\View\Result\PageFactory $resultPageFactory,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
-        protected \Magento\Framework\Registry $coreRegistry
+        protected \Magento\Framework\Registry $coreRegistry,
+        protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
     public function execute(): \Magento\Framework\Controller\ResultInterface
@@ -26,22 +26,17 @@ class Access implements \Magento\Framework\App\Action\HttpGetActionInterface
 
         $resultRedirect = $this->resultRedirectFactory->create()->setPath('revocation/guest/index');
         $token = (string)$this->request->getParam('token');
-        $payload = $this->accessTokenManager->validate($token);
+        $order = $this->tokenOrderResolver->resolve($token);
 
-        if ($payload === null) {
+        if ($order === null) {
             $this->messageManager->addErrorMessage(
                 __('This revocation link is invalid or has expired. Please request a new one.')
             );
             return $resultRedirect;
         }
 
-        try {
-            $order = $this->orderRepository->get((int)$payload['order_id']);
-        } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
-            $this->messageManager->addErrorMessage(
-                __('This revocation link is invalid or has expired. Please request a new one.')
-            );
-            return $resultRedirect;
+        if (!$this->configuration->isEnabled((int)$order->getStoreId())) {
+            return $this->resultRedirectFactory->create()->setPath('/');
         }
 
         $validationResult = $this->validator->validate($order);
