@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="sales_order_item_renderers"/>
+    <update handle="sales_order_item_price"/>
+    <body>
+        <referenceBlock name="revocation.confirm">
+            <block class="Magento\Sales\Block\Order\Items" name="order_items" as="order_items" template="Magento_Sales::order/items.phtml">
+                <block class="Magento\Framework\View\Element\RendererList" name="sales.order.items.renderers" as="renderer.list"/>
+                <block class="Magento\Theme\Block\Html\Pager" name="sales_order_item_pager"/>
+                <block class="Magento\Sales\Block\Order\Totals" name="order_totals" template="Magento_Sales::order/totals.phtml">
+                    <arguments>
+                        <argument name="label_properties" xsi:type="string">colspan="4" class="mark"</argument>
+                        <argument name="value_properties" xsi:type="string">class="amount"</argument>
+                    </arguments>
+                    <block class="Magento\Tax\Block\Sales\Order\Tax" name="tax" template="Magento_Tax::order/tax.phtml"/>
+                    <block class="Magento\Weee\Block\Sales\Order\Totals" name="weee_ord_totals">
+                        <action method="setBeforeCondition">
+                            <argument name="condition" xsi:type="string">tax</argument>
+                        </action>
+                    </block>
+                </block>
+            </block>
+        </referenceBlock>
+    </body>
+</page>
