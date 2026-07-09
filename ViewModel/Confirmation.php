@@ -8,7 +8,6 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
 {
     public function __construct(
         protected \MageSuite\Revocation\Helper\Configuration $configuration,
-        protected \Magento\Framework\Pricing\Helper\Data $pricingHelper,
         protected \Magento\Framework\UrlInterface $urlBuilder,
         protected \Magento\Framework\Registry $coreRegistry
     ) {}
@@ -26,58 +25,6 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
     public function getOrderDate(): string
     {
         return (string)$this->getOrder()->getCreatedAt();
-    }
-
-    public function getOrderItems(): array
-    {
-        $items = [];
-
-        foreach ($this->getOrder()->getAllVisibleItems() as $item) {
-            $items[] = [
-                'name' => $item->getName(),
-                'sku' => $item->getSku(),
-                'qty' => (int)$item->getQtyOrdered(),
-                'price' => $this->formatPrice((float)$item->getRowTotalInclTax()),
-            ];
-        }
-
-        return $items;
-    }
-
-    public function getSubtotal(): string
-    {
-        return $this->formatPrice((float)$this->getOrder()->getSubtotalInclTax());
-    }
-
-    public function getShippingAmount(): string
-    {
-        return $this->formatPrice((float)$this->getOrder()->getShippingInclTax());
-    }
-
-    public function getDiscountAmount(): ?string
-    {
-        $discountAmount = (float)$this->getOrder()->getDiscountAmount();
-
-        if ($discountAmount === 0.0) {
-            return null;
-        }
-
-        return $this->formatPrice($discountAmount);
-    }
-
-    public function getCouponCode(): string
-    {
-        return (string)$this->getOrder()->getCouponCode();
-    }
-
-    public function getTaxAmount(): string
-    {
-        return $this->formatPrice((float)$this->getOrder()->getTaxAmount());
-    }
-
-    public function getGrandTotal(): string
-    {
-        return $this->formatPrice((float)$this->getOrder()->getGrandTotal());
     }
 
     public function getLegalNoticeText(): string
@@ -100,10 +47,5 @@ class Confirmation implements \Magento\Framework\View\Element\Block\ArgumentInte
     public function getGuestAccessToken(): string
     {
         return (string)$this->coreRegistry->registry('current_revocation_access_token');
-    }
-
-    protected function formatPrice(float $amount): string
-    {
-        return $this->pricingHelper->currency($amount, true, false);
     }
 }

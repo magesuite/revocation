@@ -3,6 +3,8 @@
     <module name="MageSuite_Revocation">
         <sequence>
             <module name="Magento_Sales"/>
+            <module name="Magento_Tax"/>
+            <module name="Magento_Weee"/>
             <module name="Magento_Customer"/>
             <module name="Magento_Email"/>
             <module name="MageSuite_ThemeHelpers"/>

@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="revocation_order_summary"/>
     <head>
         <title>Confirm Revocation</title>
         <css src="css/cms.css" />
@@ -26,7 +27,7 @@
         <referenceContainer name="main.content" htmlClass="cs-container cs-dashboard cs-container--revocation-page"/>
         <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\Template"
-                   name="revocation.guest.confirm"
+                   name="revocation.confirm"
                    template="MageSuite_Revocation::guest/confirm.phtml"
                    cacheable="false">
                 <arguments>
