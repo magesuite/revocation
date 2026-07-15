@@ -8,13 +8,12 @@ class Access implements \Magento\Framework\App\Action\HttpGetActionInterface
 {
     public function __construct(
         protected \MageSuite\Revocation\Service\GuestTokenOrderResolver $tokenOrderResolver,
+        protected \MageSuite\Revocation\Service\GuestConfirmationPageRenderer $confirmationPageRenderer,
         protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\App\RequestInterface $request,
         protected \Magento\Framework\Message\ManagerInterface $messageManager,
-        protected \Magento\Framework\View\Result\PageFactory $resultPageFactory,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
-        protected \Magento\Framework\Registry $coreRegistry,
         protected \MageSuite\Revocation\Helper\Configuration $configuration
     ) {}
 
@@ -49,13 +48,6 @@ class Access implements \Magento\Framework\App\Action\HttpGetActionInterface
             return $resultRedirect;
         }
 
-        $this->coreRegistry->register('current_order', $order);
-        $this->coreRegistry->register('current_revocation_access_token', $token);
-        $resultPage = $this->resultPageFactory->create();
-        $resultPage->getConfig()->getTitle()->set(
-            __('Confirm Revocation - Order #%1', $order->getIncrementId())
-        );
-
-        return $resultPage;
+        return $this->confirmationPageRenderer->render($order, $token);
     }
 }

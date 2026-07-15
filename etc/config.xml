@@ -6,6 +6,7 @@
                 <is_enabled>0</is_enabled>
                 <revocation_period>14</revocation_period>
                 <ignore_pick_in_store>1</ignore_pick_in_store>
+                <require_email_confirmation>1</require_email_confirmation>
             </general>
             <email>
                 <sender_identity>general</sender_identity>
