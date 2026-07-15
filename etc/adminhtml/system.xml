@@ -25,6 +25,11 @@
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment>If enabled, orders with pick-in-store shipping method cannot be revoked.</comment>
                 </field>
+                <field id="require_email_confirmation" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Require Email Confirmation for Guests</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>If enabled, guest customers must confirm their identity via an emailed access link before reaching the revocation confirmation page. If disabled, guest customers are taken directly from the lookup form to the confirmation page. Security note: disabling this allows anyone who knows an order number and the associated email address to revoke that order without proving access to the mailbox.</comment>
+                </field>
             </group>
             <group id="email" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Email Configuration</label>
@@ -38,23 +43,31 @@
                     <validate>validate-emails</validate>
                     <comment>Email address to receive notifications about revoked orders. Leave empty to disable admin notifications.</comment>
                 </field>
-                <field id="customer_template" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Customer Confirmation Email Template</label>
-                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
-                </field>
-                <field id="admin_template" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="admin_template" translate="label comment" type="select" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Admin Notification Email Template</label>
                     <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <comment>Sent to the admin address(es) configured above, immediately when a customer submits a revocation request.</comment>
+                </field>
+                <field id="customer_template" translate="label comment" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Customer Confirmation Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <comment>Sent to the customer only when an admin manually confirms, from the order view, that the revocation has been carried out. This is a manual action and does not happen automatically.</comment>
                 </field>
                 <field id="guest_access_link_template" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Guest Access Link Email Template</label>
                     <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
                     <comment>Email sent to guest customers with a one-time link that grants access to the revocation page.</comment>
+                    <depends>
+                        <field id="revocation/general/require_email_confirmation">1</field>
+                    </depends>
                 </field>
                 <field id="guest_access_link_ttl_hours" translate="label comment" type="text" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Guest Access Link Validity (hours)</label>
                     <validate>validate-digits validate-greater-than-zero</validate>
                     <comment>How long the one-time access link sent by email remains valid before it expires. Default: 24 hours.</comment>
+                    <depends>
+                        <field id="revocation/general/require_email_confirmation">1</field>
+                    </depends>
                 </field>
             </group>
             <group id="legal" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">

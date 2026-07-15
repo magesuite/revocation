@@ -35,6 +35,34 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
     #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REVOCATION_PERIOD, 14, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REQUIRE_EMAIL_CONFIRMATION, 0, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
+    public function testLookupWithValidCredentialsRendersConfirmationPageWhenEmailConfirmationDisabled(): void
+    {
+        $order = $this->getOrder('100000001');
+
+        $this->getRequest()->setMethod('POST');
+        $this->getRequest()->setPostValue([
+            'email' => $order->getCustomerEmail(),
+            'order_number' => $order->getIncrementId()
+        ]);
+
+        $this->dispatch('revocation/guest/lookup');
+
+        $this->assertEquals(200, $this->getResponse()->getHttpResponseCode());
+        $this->assertStringContainsString($order->getIncrementId(), $this->getResponse()->getBody());
+
+        $transportBuilder = $this->_objectManager->get(
+            \Magento\Framework\Mail\Template\TransportBuilder::class
+        );
+        $this->assertNull(
+            $transportBuilder->getSentMessage(),
+            'No access link email should be dispatched when email confirmation is disabled.'
+        );
+    }
+
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REVOCATION_PERIOD, 14, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
     #[\Magento\TestFramework\Fixture\DataFixture('Magento/Sales/_files/order.php')]
     public function testLookupWithValidCredentialsRedirectsAndDoesNotLeakOrderData(): void
     {

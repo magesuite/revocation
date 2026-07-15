@@ -8,7 +8,7 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
 {
     public function __construct(
         protected \MageSuite\Revocation\Service\GuestOrderResolver $guestOrderResolver,
-        protected \MageSuite\Revocation\Service\EmailNotificationSender $emailNotificationSender,
+        protected \MageSuite\Revocation\Service\GuestAccessGranter $guestAccessGranter,
         protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\App\RequestInterface $request,
@@ -38,7 +38,20 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
             return $resultRedirect;
         }
 
-        $this->dispatchAccessLinkIfOrderExists($email, $incrementId);
+        $order = $this->resolveEligibleOrder($email, $incrementId);
+
+        if ($order === null) {
+            $this->messageManager->addSuccessMessage(
+                __('If the provided email and order number match an order in our system, you will receive an email with instructions to continue the revocation. Please check your inbox.')
+            );
+            return $resultRedirect;
+        }
+
+        $accessResult = $this->guestAccessGranter->grantAccess($order);
+
+        if ($accessResult !== null) {
+            return $accessResult;
+        }
 
         $this->messageManager->addSuccessMessage(
             __('If the provided email and order number match an order in our system, you will receive an email with instructions to continue the revocation. Please check your inbox.')
@@ -47,30 +60,30 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
         return $resultRedirect;
     }
 
-    protected function dispatchAccessLinkIfOrderExists(string $email, string $incrementId): void
+    protected function resolveEligibleOrder(string $email, string $incrementId): ?\Magento\Sales\Api\Data\OrderInterface
     {
         try {
             $order = $this->guestOrderResolver->resolve($email, $incrementId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
             $this->logger->info(
-                'Revocation guest lookup did not match any order; no access link email dispatched.'
+                'Revocation guest lookup did not match any order; no access granted.'
             );
-            return;
+            return null;
         }
 
         $validationResult = $this->validator->validate($order);
 
         if (!$validationResult->isValid()) {
             $this->logger->info(
-                'Revocation guest lookup matched an order that is not eligible for revocation; no access link email dispatched.',
+                'Revocation guest lookup matched an order that is not eligible for revocation; no access granted.',
                 [
                     'order_id' => $order->getEntityId(),
                     'errors' => array_map('strval', $validationResult->getErrors()),
                 ]
             );
-            return;
+            return null;
         }
 
-        $this->emailNotificationSender->sendGuestAccessLink($order);
+        return $order;
     }
 }

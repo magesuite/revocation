@@ -9,6 +9,7 @@ class Configuration
     public const XML_PATH_IS_ENABLED = 'revocation/general/is_enabled';
     public const XML_PATH_REVOCATION_PERIOD = 'revocation/general/revocation_period';
     public const XML_PATH_IGNORE_PICK_IN_STORE = 'revocation/general/ignore_pick_in_store';
+    public const XML_PATH_REQUIRE_EMAIL_CONFIRMATION = 'revocation/general/require_email_confirmation';
     public const XML_PATH_ADMIN_EMAIL = 'revocation/email/admin_notification_email';
     public const XML_PATH_EMAIL_SENDER = 'revocation/email/sender_identity';
     public const XML_PATH_CUSTOMER_EMAIL_TEMPLATE = 'revocation/email/customer_template';
@@ -55,6 +56,15 @@ class Configuration
     {
         return $this->scopeConfig->isSetFlag(
             self::XML_PATH_IGNORE_PICK_IN_STORE,
+            \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+    }
+
+    public function isEmailConfirmationRequired(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_PATH_REQUIRE_EMAIL_CONFIRMATION,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
