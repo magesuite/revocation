@@ -44,7 +44,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->getRequest()->setMethod('POST');
         $this->getRequest()->setPostValue([
             'email' => $order->getCustomerEmail(),
-            'order_number' => $order->getIncrementId()
+            'order_number' => $order->getIncrementId(),
+            'privacy_policy' => '1'
         ]);
 
         $this->dispatch('revocation/guest/lookup');
