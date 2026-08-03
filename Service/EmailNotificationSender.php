@@ -56,7 +56,7 @@ class EmailNotificationSender
         }
     }
 
-    public function sendCustomerConfirmation(\Magento\Sales\Api\Data\OrderInterface $order): void
+    public function sendCustomerConfirmation(\Magento\Sales\Api\Data\OrderInterface $order): bool
     {
         $storeId = (int)$order->getStoreId();
         $templateId = $this->configuration->getCustomerEmailTemplate($storeId);
@@ -76,11 +76,15 @@ class EmailNotificationSender
                 ->addTo($order->getCustomerEmail(), $order->getCustomerName())
                 ->getTransport();
             $transport->sendMessage();
+
+            return true;
         } catch (\Exception $e) {
             $this->logger->error(
                 sprintf('Failed to send revocation confirmation email: %s', $e->getMessage()),
                 ['order_id' => $order->getEntityId()]
             );
+
+            return false;
         }
     }
 
