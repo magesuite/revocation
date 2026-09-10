@@ -192,7 +192,7 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
 
-        $messages = $this->getSessionMessages();
+        $messages = $this->getCurrentSessionMessages();
         $this->assertCount(1, $messages);
         $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_SUCCESS, $messages[0]->getType());
     }
@@ -211,7 +211,7 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
 
-        $messages = $this->getSessionMessages();
+        $messages = $this->getCurrentSessionMessages();
         $this->assertCount(1, $messages);
         $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_ERROR, $messages[0]->getType());
         $this->assertStringContainsString('No order found', (string)$messages[0]->getText());
@@ -229,7 +229,7 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
     }
 
-    protected function getSessionMessages(): array
+    protected function getCurrentSessionMessages(): array
     {
         return $this->_objectManager->get(\Magento\Framework\Message\ManagerInterface::class)
             ->getMessages()
