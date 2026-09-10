@@ -192,9 +192,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
 
-        $messages = $this->getCurrentSessionMessages();
+        $messages = $this->getMessages(\Magento\Framework\Message\MessageInterface::TYPE_SUCCESS);
         $this->assertCount(1, $messages);
-        $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_SUCCESS, $messages[0]->getType());
     }
 
     #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
@@ -211,10 +210,9 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
 
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
 
-        $messages = $this->getCurrentSessionMessages();
+        $messages = $this->getMessages(\Magento\Framework\Message\MessageInterface::TYPE_ERROR);
         $this->assertCount(1, $messages);
-        $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_ERROR, $messages[0]->getType());
-        $this->assertStringContainsString('No order found', (string)$messages[0]->getText());
+        $this->assertStringContainsString('No order found', $messages[0]);
     }
 
     #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
@@ -227,13 +225,6 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         ]);
         $this->dispatch('revocation/guest/lookup');
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
-    }
-
-    protected function getCurrentSessionMessages(): array
-    {
-        return $this->_objectManager->get(\Magento\Framework\Message\ManagerInterface::class)
-            ->getMessages()
-            ->getItems();
     }
 
     protected function getOrder(string $incrementId): \Magento\Sales\Api\Data\OrderInterface
