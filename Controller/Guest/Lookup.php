@@ -41,8 +41,15 @@ class Lookup implements \Magento\Framework\App\Action\HttpPostActionInterface
         $order = $this->resolveEligibleOrder($email, $incrementId);
 
         if ($order === null) {
-            $this->messageManager->addSuccessMessage(
-                __('If the provided email and order number match an order in our system, you will receive an email with instructions to continue the revocation. Please check your inbox.')
+            if ($this->configuration->isEmailConfirmationRequired()) {
+                $this->messageManager->addSuccessMessage(
+                    __('If the provided email and order number match an order in our system, you will receive an email with instructions to continue the revocation. Please check your inbox.')
+                );
+                return $resultRedirect;
+            }
+
+            $this->messageManager->addErrorMessage(
+                __('No order found. Please check your order number and email address and try again.')
             );
             return $resultRedirect;
         }

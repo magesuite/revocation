@@ -191,6 +191,30 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->dispatch('revocation/guest/lookup');
 
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
+
+        $messages = $this->getSessionMessages();
+        $this->assertCount(1, $messages);
+        $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_SUCCESS, $messages[0]->getType());
+    }
+
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_REQUIRE_EMAIL_CONFIRMATION, 0, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
+    public function testLookupWithInvalidCredentialsShowsNoOrderFoundErrorWhenEmailConfirmationDisabled(): void
+    {
+        $this->getRequest()->setMethod('POST');
+        $this->getRequest()->setPostValue([
+            'email' => 'nonexistent@example.com',
+            'order_number' => '000000000'
+        ]);
+
+        $this->dispatch('revocation/guest/lookup');
+
+        $this->assertRedirect($this->stringContains('revocation/guest/index'));
+
+        $messages = $this->getSessionMessages();
+        $this->assertCount(1, $messages);
+        $this->assertSame(\Magento\Framework\Message\MessageInterface::TYPE_ERROR, $messages[0]->getType());
+        $this->assertStringContainsString('No order found', (string)$messages[0]->getText());
     }
 
     #[\Magento\TestFramework\Fixture\Config(\MageSuite\Revocation\Helper\Configuration::XML_PATH_IS_ENABLED, 1, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, 'default')]
@@ -203,6 +227,13 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         ]);
         $this->dispatch('revocation/guest/lookup');
         $this->assertRedirect($this->stringContains('revocation/guest/index'));
+    }
+
+    protected function getSessionMessages(): array
+    {
+        return $this->_objectManager->get(\Magento\Framework\Message\ManagerInterface::class)
+            ->getMessages()
+            ->getItems();
     }
 
     protected function getOrder(string $incrementId): \Magento\Sales\Api\Data\OrderInterface
