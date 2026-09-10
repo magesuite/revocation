@@ -7,9 +7,9 @@ namespace MageSuite\Revocation\Controller\Guest;
 class Confirm implements \Magento\Framework\App\Action\HttpPostActionInterface
 {
     public function __construct(
-        protected \MageSuite\Revocation\Model\Validator\ValidatorInterface $validator,
-        protected \MageSuite\Revocation\Model\Processor\ProcessorInterface $revocationProcessor,
         protected \MageSuite\Revocation\Service\GuestTokenOrderResolver $tokenOrderResolver,
+        protected \MageSuite\Revocation\Service\GuestRevocationConfirmer $revocationConfirmer,
+        protected \MageSuite\Revocation\Service\GuestRevocationSuccessPageRenderer $successPageRenderer,
         protected \Magento\Customer\Model\Session $customerSession,
         protected \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         protected \Magento\Framework\App\RequestInterface $request,
@@ -45,25 +45,17 @@ class Confirm implements \Magento\Framework\App\Action\HttpPostActionInterface
             return $this->resultRedirectFactory->create()->setPath('/');
         }
 
-        $validationResult = $this->validator->validate($order);
+        $confirmationResult = $this->revocationConfirmer->confirm($order);
+        $errors = $confirmationResult->getData('errors');
 
-        if (!$validationResult->isValid()) {
-            foreach ($validationResult->getErrors() as $error) {
+        if ($errors) {
+            foreach ($errors as $error) {
                 $this->messageManager->addErrorMessage($error);
             }
 
             return $resultRedirect;
         }
 
-        try {
-            $this->revocationProcessor->process($order);
-            $this->messageManager->addSuccessMessage(
-                __('Order #%1 has been successfully revoked.', $order->getIncrementId())
-            );
-        } catch (\Magento\Framework\Exception\LocalizedException $e) {
-            $this->messageManager->addErrorMessage($e->getMessage());
-        }
-
-        return $resultRedirect;
+        return $this->successPageRenderer->render($order);
     }
 }
