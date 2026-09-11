@@ -185,7 +185,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->getRequest()->setMethod('POST');
         $this->getRequest()->setPostValue([
             'email' => 'nonexistent@example.com',
-            'order_number' => '000000000'
+            'order_number' => '000000000',
+            'privacy_policy' => '1'
         ]);
 
         $this->dispatch('revocation/guest/lookup');
@@ -203,7 +204,8 @@ class LookupTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->getRequest()->setMethod('POST');
         $this->getRequest()->setPostValue([
             'email' => 'nonexistent@example.com',
-            'order_number' => '000000000'
+            'order_number' => '000000000',
+            'privacy_policy' => '1'
         ]);
 
         $this->dispatch('revocation/guest/lookup');
