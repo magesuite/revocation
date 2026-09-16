@@ -23,6 +23,6 @@ class ValidateRecaptcha implements \Magento\Framework\Event\ObserverInterface
         }
 
         $redirectOnFailureUrl = $this->redirect->getRefererUrl();
-        $this->requestHandler->execute($key, $this->request, $this->response, $redirectOnFailureUrl);
+        $this->requestHandler->execute(self::CAPTCHA_KEY, $this->request, $this->response, $redirectOnFailureUrl);
     }
 }
