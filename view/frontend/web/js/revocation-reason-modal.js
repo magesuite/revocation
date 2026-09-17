@@ -4,6 +4,7 @@ define(['Magento_Ui/js/modal/modal', 'mage/translate'], function (modal, $t) {
     'use strict';
 
     let modalInstance = null;
+    let activeTrigger = null;
 
     function getModal() {
         if (modalInstance) {
@@ -16,6 +17,12 @@ define(['Magento_Ui/js/modal/modal', 'mage/translate'], function (modal, $t) {
             title: $t('Cannot revoke order'),
             responsive: false,
             innerScroll: false,
+            closed: function () {
+                if (activeTrigger) {
+                    activeTrigger.setAttribute('aria-expanded', 'false');
+                    activeTrigger = null;
+                }
+            },
             buttons: [
                 {
                     text: $t('Close'),
@@ -34,6 +41,9 @@ define(['Magento_Ui/js/modal/modal', 'mage/translate'], function (modal, $t) {
         document.querySelectorAll('[data-role="revocation-modal-trigger"]').forEach(function (trigger) {
             trigger.addEventListener('click', function () {
                 const instance = getModal();
+
+                activeTrigger = trigger;
+                trigger.setAttribute('aria-expanded', 'true');
                 instance.element[0].textContent = trigger.dataset.reason || '';
                 instance.openModal();
             });
