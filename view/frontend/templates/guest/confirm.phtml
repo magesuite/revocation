@@ -13,9 +13,7 @@ if (!$order) {
 ?>
 <div class="cs-revocation cs-revocation--confirmation cs-revocation--guest">
     <div class="block block-reservation-summary">
-        <div class="block-title">
-            <strong><?= $escaper->escapeHtml(__('Order Summary')) ?></strong>
-        </div>
+        <h2 class="block-title"><?= $escaper->escapeHtml(__('Order Summary')) ?></h2>
         <div class="block-content">
             <dl class="order-summary">
                 <dt><?= $escaper->escapeHtml(__('Order Number')) ?></dt>
@@ -27,18 +25,14 @@ if (!$order) {
     </div>
 
     <div class="block block-ordered-products">
-        <div class="block-title">
-            <strong><?= $escaper->escapeHtml(__('Ordered Products')) ?></strong>
-        </div>
+        <h2 class="block-title"><?= $escaper->escapeHtml(__('Ordered Products')) ?></h2>
         <div class="block-content">
             <?= $block->getChildHtml('order_items') ?>
         </div>
     </div>
 
     <div class="block block-confirm-cancellation">
-        <div class="block-title">
-            <strong><?= $escaper->escapeHtml(__('Confirm cancellation')) ?></strong>
-        </div>
+        <h2 class="block-title"><?= $escaper->escapeHtml(__('Confirm cancellation')) ?></h2>
         <div class="block-content">
             <form action="<?= $escaper->escapeUrl($viewModel->getGuestConfirmUrl()) ?>" method="post" id="guest-revocation-confirm-form">
                 <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>

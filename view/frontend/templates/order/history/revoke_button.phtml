@@ -16,13 +16,21 @@ $viewModel = $block->getViewModel();
                 <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
             </a>
         <?php else: ?>
+            <?php
+            $reasonId = 'revocation-reason-' . (int) $order->getEntityId();
+            $reason = $viewModel->getReason($order);
+            ?>
             <div class="cs-dashboard__revocation-inner-wrapper">
-                <span class="action revoke disabled">
+                <span class="action revoke disabled"
+                      aria-disabled="true"
+                      aria-describedby="<?= $escaper->escapeHtmlAttr($reasonId) ?>">
                     <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
                 </span>
                 <button type="button"
                         data-role="revocation-modal-trigger"
-                        data-reason="<?= $escaper->escapeHtmlAttr($viewModel->getReason($order)) ?>"
+                        data-reason="<?= $escaper->escapeHtmlAttr($reason) ?>"
+                        aria-haspopup="dialog"
+                        aria-expanded="false"
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Cannot revoke order #%1', $order->getIncrementId())) ?>"
                         class="cs-tooltip__trigger">
                     <?= /* @noEscape */ $block->getLayout()
@@ -33,6 +41,9 @@ $viewModel = $block->getViewModel();
                         ->setLazyLoaded(true)
                         ->toHtml() ?>
                 </button>
+                <span id="<?= $escaper->escapeHtmlAttr($reasonId) ?>" class="cs-visually-hidden">
+                    <?= $escaper->escapeHtml($reason) ?>
+                </span>
             </div>
         <?php endif; ?>
     <?php endif; ?>
