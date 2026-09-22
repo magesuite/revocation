@@ -138,7 +138,6 @@ class EmailNotificationSender
             'revocation_date' => $this->timezone->formatDateTime(
                 $this->timezone->scopeDate(scope: $order->getStore(), includeTime: true),
                 \IntlDateFormatter::MEDIUM,
-                \IntlDateFormatter::MEDIUM
             ),
             'legal_notice' => $this->configuration->getLegalNoticeText($storeId),
             'store' => $this->storeManager->getStore($storeId),
