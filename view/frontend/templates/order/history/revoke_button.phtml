@@ -7,7 +7,7 @@
 $viewModel = $block->getViewModel();
 ?>
 <?php $order = $block->getOrder(); ?>
-<td data-th="<?= $escaper->escapeHtml(__('Revoke order')) ?>" class="col created-date cs-dashboard__revocation-cell">
+<td data-th="<?= $escaper->escapeHtml(__('Revoke order')) ?>" class="col created-date cs-revocation__cell">
     <?php if ($order): ?>
         <?php if ($viewModel->isValid($order)): ?>
             <a href="<?= $escaper->escapeUrl($viewModel->getRevocationUrl($order)) ?>"
@@ -20,8 +20,8 @@ $viewModel = $block->getViewModel();
             $reasonId = 'revocation-reason-' . (int) $order->getEntityId();
             $reason = $viewModel->getReason($order);
             ?>
-            <div class="cs-dashboard__revocation-inner-wrapper">
-                <span class="action revoke disabled"
+            <div class="cs-revocation__inner-wrapper">
+                <span class="action revoke disabled cs-revocation__tooltip-label"
                       aria-disabled="true"
                       aria-describedby="<?= $escaper->escapeHtmlAttr($reasonId) ?>">
                     <span><?= $escaper->escapeHtml(__('Revoke order')) ?></span>
@@ -32,11 +32,11 @@ $viewModel = $block->getViewModel();
                         aria-haspopup="dialog"
                         aria-expanded="false"
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Cannot revoke order #%1', $order->getIncrementId())) ?>"
-                        class="cs-tooltip__trigger">
+                        class="cs-revocation__tooltip-trigger cs-tooltip__trigger">
                     <?= /* @noEscape */ $block->getLayout()
                         ->createBlock(\MageSuite\ThemeHelpers\Block\Icon::class)
                         ->setIconUrl('images/icons/tooltip/icon-tooltip-info.svg')
-                        ->setCssClass('cs-tooltip__trigger-icon')
+                        ->setCssClass('cs-revocation__tooltip-trigger-icon cs-tooltip__trigger-icon')
                         ->setInlined(true)
                         ->setLazyLoaded(true)
                         ->toHtml() ?>
