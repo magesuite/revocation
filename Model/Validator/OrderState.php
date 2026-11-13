@@ -9,6 +9,7 @@ class OrderState implements ValidatorInterface
     protected const NON_REVOCABLE_STATES = [
         \Magento\Sales\Model\Order::STATE_CANCELED,
         \Magento\Sales\Model\Order::STATE_CLOSED,
+        \Magento\Sales\Model\Order::STATE_HOLDED,
     ];
 
     public function __construct(
